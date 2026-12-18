@@ -1,0 +1,28 @@
+# 构建产物
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+
+# IDE 和编辑器
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# 示例文件
+examples/
+
+# git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# README
+README.md

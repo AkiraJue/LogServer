@@ -1,0 +1,24 @@
+services:
+  logserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logserver
+    ports:
+      - "5199:5199"
+    volumes:
+      # 将 SQLite 数据库文件持久化到宿主机
+      - logserver-data:/app/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - LogServer__DatabasePath=/app/data/logs.db
+      - LogServer__RetentionDays=7
+      - LogServer__CleanupIntervalHours=6
+      - LogServer__QueueCapacity=100000
+      - LogServer__BatchSize=500
+      - LogServer__BatchFlushMs=100
+    restart: unless-stopped
+
+volumes:
+  logserver-data:
+    driver: local

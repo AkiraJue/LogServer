@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogServer</title>
+  <link rel="stylesheet" href="app.css?v=2" />
+</head>
+<body>
+  <header class="toolbar">
+    <h1>LogServer</h1>
+    <div class="filters">
+      <select id="levelFilter" title="级别">
+        <option value="">全部级别</option>
+        <option value="Verbose">Verbose</option>
+        <option value="Debug">Debug</option>
+        <option value="Info">Info</option>
+        <option value="Warning">Warning</option>
+        <option value="Error">Error</option>
+      </select>
+      <input id="sourceInput" type="text" list="sourceOptions" placeholder="全部来源" spellcheck="false" title="来源筛选，可输入或从建议列表选择" />
+      <datalist id="sourceOptions"></datalist>
+      <button id="downloadSourceBtn" type="button" hidden title="下载所选来源的全部日志为 .log 文件">下载 .log</button>
+      <input id="searchInput" type="search" placeholder="搜索消息…" />
+      <div id="searchModeGroup" class="search-mode hidden" role="group" aria-label="搜索模式">
+        <label class="chk"><input type="radio" name="searchMode" value="live" checked /> 实时过滤</label>
+        <label class="chk"><input type="radio" name="searchMode" value="history" /> 历史搜索</label>
+      </div>
+      <label class="date-label" title="选择后从数据库按日期加载历史日志；不选则仅显示打开页面后的新日志">
+        <span>开始</span>
+        <input id="dateFrom" type="date" />
+      </label>
+      <label class="date-label" title="选择后从数据库按日期加载历史日志；可只填开始或结束">
+        <span>结束</span>
+        <input id="dateTo" type="date" />
+      </label>
+      <label class="chk"><input type="checkbox" id="tailMode" checked /> 跟随最新</label>
+      <button id="refreshBtn" type="button">刷新</button>
+      <button id="clearFiltersBtn" type="button">清除筛选</button>
+    </div>
+    <div class="stats" id="statsBar">—</div>
+  </header>
+
+  <main id="viewport" class="viewport" tabindex="0">
+    <div id="spacer" class="spacer"></div>
+    <div id="rows" class="rows"></div>
+  </main>
+
+  <footer class="status">
+    <span id="statusText">就绪</span>
+    <span id="visibleRange"></span>
+  </footer>
+
+  <dialog id="logDetailDialog" class="log-detail-dialog">
+    <div class="log-detail-panel">
+      <header class="log-detail-header">
+        <h2 class="log-detail-title">日志详情</h2>
+        <button type="button" id="logDetailCloseBtn" class="log-detail-close" title="关闭 (Esc)">×</button>
+      </header>
+      <dl class="log-detail-meta" id="logDetailMeta"></dl>
+      <pre class="log-detail-body" id="logDetailBody" tabindex="0"></pre>
+      <footer class="log-detail-actions">
+        <button type="button" id="logDetailCopyBtn">复制全文</button>
+        <span id="logDetailCopyHint" class="log-detail-hint" hidden>已复制</span>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

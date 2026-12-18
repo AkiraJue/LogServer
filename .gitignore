@@ -1,0 +1,63 @@
+# .NET build outputs
+[Bb]in/
+[Oo]bj/
+artifacts/
+[Pp]ublish/
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet
+.nuget/
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# Visual Studio / Rider
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vspscc
+*.vssscc
+
+# JetBrains (keep shared project settings if needed)
+*.DotSettings.user
+
+# Local application data
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.dmp
+
+# Local environment and secrets
+.env
+.env.*
+*.local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.snk
+*.pem
+*.key
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
